@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Card Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <h1>🎉 Fill-in-the-Blanks Card Generator 🎨</h1>
+      <p>Make a stylish live preview card from your form data</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2 class="panel-title">Make Your Card</h2>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="name">Name</label>
+            <div class="input-wrap">
+              <input type="text" id="name" placeholder="Enter name" />
+              <span>👤</span>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field-group">
+              <label for="age">Age</label>
+              <div class="input-wrap">
+                <input type="text" id="age" placeholder="Enter age" />
+                <span>🎂</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="tone">Tone</label>
+              <div class="input-wrap">
+                <select id="tone">
+                  <option value="funny">Funny</option>
+                  <option value="formal">Formal</option>
+                  <option value="friendly">Friendly</option>
+                </select>
+                <span>✨</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="hobby">Hobby</label>
+            <div class="input-wrap">
+              <input type="text" id="hobby" placeholder="Enter hobby" />
+              <span>❤️</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="adjective">Adjective</label>
+            <div class="input-wrap">
+              <input type="text" id="adjective" placeholder="Enter adjective" />
+              <span>📣</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="pluralNoun">Plural Noun</label>
+            <div class="input-wrap">
+              <input type="text" id="pluralNoun" placeholder="Enter plural noun" />
+              <span>📋</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="customMessage">Custom Ending</label>
+            <textarea id="customMessage" placeholder="Optional custom ending"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="imageUrl">Profile Image URL</label>
+            <div class="input-wrap">
+              <input type="text" id="imageUrl" placeholder="Paste image URL here" />
+              <span>🖼️</span>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="btn-primary" id="generateBtn">🎉 Generate Card</button>
+            <button class="btn-secondary" id="clearBtn" type="button">↻ Clear Form</button>
+          </div>
+
+          <p class="muted-note">Live preview updates while typing. Generate Card saves it to database.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Your Card</h2>
+
+        <div class="preview-card">
+          <div class="avatar">
+            <img id="previewImage" src="https://via.placeholder.com/300x300?text=Preview" alt="Preview" />
+          </div>
+
+          <p class="message" id="previewMessage"></p>
+
+          <button class="btn-small" id="copyBtn" type="button">Copy This Card</button>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-title">Filling Summary</div>
+          <div class="summary-list">
+            <div class="summary-item"><strong>Name:</strong> <span id="sName">-</span></div>
+            <div class="summary-item"><strong>Age:</strong> <span id="sAge">-</span></div>
+            <div class="summary-item"><strong>Hobby:</strong> <span id="sHobby">-</span></div>
+            <div class="summary-item"><strong>Adjective:</strong> <span id="sAdjective">-</span></div>
+            <div class="summary-item"><strong>Plural Noun:</strong> <span id="sPluralNoun">-</span></div>
+            <div class="summary-item"><strong>Tone:</strong> <span id="sTone">-</span></div>
+          </div>
+        </div>
+
+        <div class="saved-header">
+          <div class="saved-title">Saved Cards (<span id="savedCount">0</span>)</div>
+          <button class="btn-small" id="clearAllBtn" type="button">Clear All</button>
+        </div>
+
+        <div class="saved-list" id="savedList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
